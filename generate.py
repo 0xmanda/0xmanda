@@ -1,15 +1,18 @@
-"""Generate animated SVG (CSS animations) for GitHub profile README.
+"""Murni Python: generate SVG animasi (CSS) + update tabel proyek di README.md.
 Usage: GH_USER=username [GITHUB_TOKEN=xxx] python generate.py
 Only uses Python standard library."""
-import json, os, urllib.request
+import json, os, re, urllib.request
 from collections import Counter
 from html import escape
 
-USER = os.environ.get("GH_USER", "USERNAME")
+USER = os.environ.get("GH_USER", "Brahmandawijnaya")
 TOKEN = os.environ.get("GITHUB_TOKEN")
 TAGLINES = [
     "Website & App Developer",
     "CSS • JavaScript • Python",
+    "Flutter • Swift • SwiftUI",
+    "PHP • C • C++ • C# • Lua",
+    "React • Bootstrap • Tailwind CSS",
     "Building things that people use",
 ]
 
@@ -27,7 +30,11 @@ def fetch():
     repos = api(f"https://api.github.com/users/{USER}/repos?per_page=100&type=owner")
     repos = [r for r in repos if not r["fork"]]
     langs = Counter(r["language"] for r in repos if r["language"])
+    recent = sorted(
+        (r for r in repos if r["name"].lower() != USER.lower()),
+        key=lambda r: r["pushed_at"] or "", reverse=True)[:5]
     return {
+        "recent": recent,
         "name": user.get("name") or USER,
         "repos": user["public_repos"],
         "followers": user["followers"],
@@ -103,8 +110,25 @@ def stats_svg(d):
 {bars}
 </svg>"""
 
+# ---------- Update tabel "Proyek Terbaru" di README.md ----------
+def update_readme(recent, path="README.md"):
+    rows = []
+    for r in recent:
+        desc = (r["description"] or "-").replace("|", "\\|")
+        rows.append(f"| [{r['name']}]({r['html_url']}) | {desc} | "
+                    f"{r['language'] or '-'} | ⭐ {r['stargazers_count']} |")
+    table = "\n".join(["| Repo | Deskripsi | Bahasa | Star |", "|---|---|---|---|", *rows])
+    md = open(path, encoding="utf-8").read()
+    pattern = re.compile(r"<!--REPOS:START-->.*?<!--REPOS:END-->", re.S)
+    if not pattern.search(md):
+        raise SystemExit("Marker REPOS tidak ditemukan di README.md")
+    md = pattern.sub(lambda _: f"<!--REPOS:START-->\n{table}\n<!--REPOS:END-->", md)
+    open(path, "w", encoding="utf-8").write(md)
+
 if __name__ == "__main__":
     os.makedirs("assets", exist_ok=True)
+    data = fetch()
     open("assets/header.svg", "w", encoding="utf-8").write(header_svg())
-    open("assets/stats.svg", "w", encoding="utf-8").write(stats_svg(fetch()))
-    print("OK: assets/header.svg, assets/stats.svg")
+    open("assets/stats.svg", "w", encoding="utf-8").write(stats_svg(data))
+    update_readme(data["recent"])
+    print("OK: assets/header.svg, assets/stats.svg, README.md")
