@@ -10,9 +10,9 @@
 ## 👨‍💻 About Me
 
 - 🔭 Website & app developer
-- 🌱 Currently learning: *(fill in here)*
-- 💬 Ask me about: CSS, JavaScript, Python, PHP, C, C++, C#, Lua, React, Bootstrap, Flutter, Swift, SwiftUI
-- 📫 Contact: *(email / socials)*
+- 🌱 Currently learning: [![Rust](https://img.shields.io/badge/Rust-000000?style=for-the-badge&logo=rust&logoColor=white)](https://www.rust-lang.org)
+- 💬 Ask me about: 
+- 📫 Contact: *brahmandawijnaya@gmail.com*
 
 ## 🛠️ Tech Stack
 
