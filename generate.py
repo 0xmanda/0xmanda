@@ -5,7 +5,7 @@ import datetime, json, os, random, re, sys, urllib.request
 from collections import Counter
 from html import escape
 
-USER = os.environ.get("GH_USER", "Brahmandawijnaya")
+USER = os.environ.get("GH_USER", "0xmanda")
 TOKEN = os.environ.get("GITHUB_TOKEN")
 TAGLINES = [
     "Website & App Developer",

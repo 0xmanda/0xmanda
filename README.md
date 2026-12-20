@@ -4,9 +4,9 @@
 
 <br/>
 
-![Profile views](https://komarev.com/ghpvc/?username=Brahmandawijnaya&style=for-the-badge&color=58a6ff&label=PROFILE+VIEWS)
-![Followers](https://img.shields.io/github/followers/Brahmandawijnaya?style=for-the-badge&color=3fb950&logo=github)
-![Stars](https://img.shields.io/github/stars/Brahmandawijnaya?style=for-the-badge&color=e3b341&logo=github)
+![Profile views](https://komarev.com/ghpvc/?username=0xmanda&style=for-the-badge&color=58a6ff&label=PROFILE+VIEWS)
+![Followers](https://img.shields.io/github/followers/0xmanda?style=for-the-badge&color=3fb950&logo=github)
+![Stars](https://img.shields.io/github/stars/0xmanda?style=for-the-badge&color=e3b341&logo=github)
 
 **Web • Mobile • iOS Tweak Development • Hackintosh**
 
@@ -146,7 +146,7 @@
 ### 🤝 Let's Connect
 
 [![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:brahmandawijnaya@gmail.com)
-[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Brahmandawijnaya)
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/0xmanda)
 
 <sub>Header, stats, and project table are generated automatically with Python (GitHub Actions).</sub>
 
