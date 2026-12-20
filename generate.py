@@ -7,6 +7,9 @@ from html import escape
 
 USER = os.environ.get("GH_USER", "0xmanda")
 TOKEN = os.environ.get("GITHUB_TOKEN")
+RECENT_COUNT = 5  # jumlah repo di tabel "Latest Projects"
+# repo yang tidak ditampilkan di tabel (repo profil ini dan repo website/portofolio)
+EXCLUDE = {USER.lower(), f"{USER}.github.io".lower()}
 TAGLINES = [
     "Website & App Developer",
     "CSS • JavaScript • Python",
@@ -29,11 +32,11 @@ def api(url):
 
 def fetch():
     user = api(f"https://api.github.com/users/{USER}")
-    repos = api(f"https://api.github.com/users/{USER}/repos?per_page=100&type=owner")
+    repos = api(f"https://api.github.com/users/{USER}/repos?per_page=100&type=owner&sort=created&direction=desc")
     repos = [r for r in repos if not r["fork"]]
     langs = Counter(r["language"] for r in repos if r["language"])
-    recent = sorted((r for r in repos if r["name"].lower() != USER.lower()),
-                    key=lambda r: r["pushed_at"] or "", reverse=True)[:5]
+    recent = sorted((r for r in repos if r["name"].lower() not in EXCLUDE),
+                    key=lambda r: r["created_at"] or "", reverse=True)[:RECENT_COUNT]
     return {
         "name": user.get("name") or USER,
         "repos": user["public_repos"],
@@ -176,8 +179,8 @@ def update_readme(recent, path="README.md"):
     for r in recent:
         desc = (r["description"] or "-").replace("|", "\\|")
         rows.append(f"| [{r['name']}]({r['html_url']}) | {desc} | "
-                    f"{r['language'] or '-'} | ⭐ {r['stargazers_count']} |")
-    table = "\n".join(["| Repo | Description | Language | Stars |", "|---|---|---|---|", *rows])
+                    f"{r['language'] or '-'} | ⭐ {r['stargazers_count']} | {r['created_at'][:10]} |")
+    table = "\n".join(["| Repo | Description | Language | Stars | Created |", "|---|---|---|---|---|", *rows])
     md = open(path, encoding="utf-8").read()
     pattern = re.compile(r"<!--REPOS:START-->.*?<!--REPOS:END-->", re.S)
     if not pattern.search(md):
