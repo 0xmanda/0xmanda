@@ -12,6 +12,8 @@ TAGLINES = [
     "CSS • JavaScript • Python",
     "Flutter • Swift • SwiftUI",
     "PHP • C • C++ • C# • Lua",
+    "Objective-C • Theos • Logos",
+    "Hackintosh • OpenCore • macOS",
     "React • Bootstrap • Tailwind CSS",
     "Building things that people use",
 ]
