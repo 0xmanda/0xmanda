@@ -65,14 +65,13 @@
 ![Flutter](https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white)
 ![Swift](https://img.shields.io/badge/Swift-F05138?style=for-the-badge&logo=swift&logoColor=white)
 ![SwiftUI](https://img.shields.io/badge/SwiftUI-0D96F6?style=for-the-badge&logo=swift&logoColor=white)
-![Objective-C](https://img.shields.io/badge/Objective--C-438EFF?style=for-the-badge&logo=apple&logoColor=white)
 
 ### 🍏 iOS Tweak Development & Hackintosh
 
 ![Theos](https://img.shields.io/badge/Theos-8957E5?style=for-the-badge&logo=apple&logoColor=white)
 ![Logos](https://img.shields.io/badge/Logos-DA3633?style=for-the-badge&logo=apple&logoColor=white)
 ![Jailbreak](https://img.shields.io/badge/iOS_Jailbreak-000000?style=for-the-badge&logo=ios&logoColor=white)
-![Hackintosh](https://img.shields.io/badge/Hackintosh-1F6FEB?style=for-the-badge&logo=macos&logoColor=white)
+![Hackintosh](https://img.shields.io/badge/Hackintosh-1F6FEB?style=for-the-badge&logo=apple&logoColor=white)
 ![OpenCore](https://img.shields.io/badge/OpenCore-2EA043?style=for-the-badge&logo=apple&logoColor=white)
 
 ### 💬 Programming Languages
@@ -121,7 +120,7 @@
 ![Windows](https://img.shields.io/badge/Windows-0078D4?style=for-the-badge&logo=windows11&logoColor=white)
 ![Arch Linux](https://img.shields.io/badge/Arch_Linux-1793D1?style=for-the-badge&logo=archlinux&logoColor=white)
 ![macOS](https://img.shields.io/badge/macOS-000000?style=for-the-badge&logo=apple&logoColor=white)
-![Hackintosh](https://img.shields.io/badge/Hackintosh-1F6FEB?style=for-the-badge&logo=macos&logoColor=white)
+![Hackintosh](https://img.shields.io/badge/Hackintosh-1F6FEB?style=for-the-badge&logo=apple&logoColor=white)
 
 ---
 
