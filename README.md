@@ -8,7 +8,7 @@
 ![Followers](https://img.shields.io/github/followers/0xmanda?style=for-the-badge&color=3fb950&logo=github)
 ![Stars](https://img.shields.io/github/stars/0xmanda?style=for-the-badge&color=e3b341&logo=github)
 
-**Web • Mobile • iOS Tweak Development • Hackintosh**
+**Web • Apps • iOS Tweak Development**
 
 </div>
 
