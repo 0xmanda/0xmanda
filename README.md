@@ -18,9 +18,8 @@
 
 - 🔭 Website & app developer
 - 🍎 iOS tweak tinkerer: **Objective-C**, **Theos** & **Logos**
-- 🖥️ Hackintosh builder (OpenCore) and macOS enthusiast
 - 🌱 Currently learning: [![Rust](https://img.shields.io/badge/Rust-000000?style=flat-square&logo=rust&logoColor=white)](https://www.rust-lang.org)
-- 💬 Ask me about: web development, Flutter, Swift/SwiftUI, iOS tweaks, Hackintosh
+- 💬 Ask me about: iOS tweaks
 - 📫 Contact: *brahmandawijnaya@gmail.com*
 
 <details>
@@ -66,13 +65,11 @@
 ![Swift](https://img.shields.io/badge/Swift-F05138?style=for-the-badge&logo=swift&logoColor=white)
 ![SwiftUI](https://img.shields.io/badge/SwiftUI-0D96F6?style=for-the-badge&logo=swift&logoColor=white)
 
-### 🍏 iOS Tweak Development & Hackintosh
+### 🍏 iOS Tweak Development
 
 ![Theos](https://img.shields.io/badge/Theos-8957E5?style=for-the-badge&logo=apple&logoColor=white)
 ![Logos](https://img.shields.io/badge/Logos-DA3633?style=for-the-badge&logo=apple&logoColor=white)
 ![Jailbreak](https://img.shields.io/badge/iOS_Jailbreak-000000?style=for-the-badge&logo=ios&logoColor=white)
-![Hackintosh](https://img.shields.io/badge/Hackintosh-1F6FEB?style=for-the-badge&logo=apple&logoColor=white)
-![OpenCore](https://img.shields.io/badge/OpenCore-2EA043?style=for-the-badge&logo=apple&logoColor=white)
 
 ### 💬 Programming Languages
 
