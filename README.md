@@ -134,7 +134,7 @@
 <!--REPOS:START-->
 | Repo | Description | Language | Stars | Created |
 |---|---|---|---|---|
-| [FontChanger-Tweak-IOS](https://github.com/0xmanda/FontChanger-Tweak-IOS) | System-wide custom font replacement for jailbroken iOS. | Objective-C | ⭐ 1 | 2026-12-20 |
+| [FontChanger-Tweak-IOS](https://github.com/0xmanda/FontChanger-Tweak-IOS) | System-wide custom font replacement for jailbroken iOS. | Objective-C | ⭐ 2 | 2026-12-20 |
 <!--REPOS:END-->
 
 ---
