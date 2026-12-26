@@ -144,8 +144,8 @@ def header_svg():
                     )
 
     static_css = """
-.title{font:900 66px 'Arial Black','Segoe UI',Arial,sans-serif;letter-spacing:4px}
-.title-shadow{font:900 66px 'Arial Black','Segoe UI',Arial,sans-serif;letter-spacing:4px;opacity:.55}
+.title{font:700 68px 'Ubuntu Mono','DejaVu Sans Mono','Liberation Mono',monospace;letter-spacing:3px}
+.title-shadow{font:700 68px 'Ubuntu Mono','DejaVu Sans Mono','Liberation Mono',monospace;letter-spacing:3px;opacity:.55}
 .eyebrow{font:700 13px 'Courier New',monospace;letter-spacing:3px}
 .subtitle{font:600 14px 'Courier New',monospace;letter-spacing:2px}
 .tagline{font:700 20px 'Courier New',monospace;fill:#f4f7fb}
@@ -194,8 +194,8 @@ def header_svg():
   <rect x="811" y="37" width="132" height="28" rx="2" fill="#101b24" stroke="{YELLOW}"/>
   <circle class="status-light" cx="827" cy="51" r="4" fill="{YELLOW}"/>
   <text x="839" y="55" class="eyebrow" fill="{YELLOW}" style="font-size:10px;letter-spacing:1px">PROFILE ONLINE</text>
-  <text x="60" y="128" class="title-shadow" fill="{MAGENTA}">0XMANDA</text>
-  <text x="56" y="124" class="title" fill="url(#neon-title)">0XMANDA</text>
+  <text x="60" y="128" class="title-shadow" fill="{MAGENTA}">{escape(USER.lower())}</text>
+  <text x="56" y="124" class="title" fill="url(#neon-title)">{escape(USER.lower())}</text>
   <text x="60" y="151" class="subtitle" fill="{CYAN}">WEB / APP DEVELOPER  ·  iOS TWEAK ENGINEER</text>
   {typewriter}
   <path d="M58 220H430" stroke="{YELLOW}" stroke-width="2"/>
@@ -287,7 +287,7 @@ def stats_svg(data=None):
   {gradients}
 </defs>
 <style>
-.heading{{font:800 21px 'Arial Black','Segoe UI',Arial,sans-serif;letter-spacing:1px}}
+.heading{{font:700 21px 'Ubuntu Mono','DejaVu Sans Mono','Liberation Mono',monospace;letter-spacing:1.5px}}
 .number{{font:900 36px 'Arial Black','Segoe UI',Arial,sans-serif}}
 .label{{font:600 12px 'Courier New',monospace;fill:#9eafc2;letter-spacing:1px}}
 .language{{font:600 14px 'Courier New',monospace;fill:#e4edf7}}
@@ -302,7 +302,7 @@ def stats_svg(data=None):
 <rect x="1" y="1" width="798" height="{height-2}" rx="8" fill="{DARK}" stroke="url(#frame)" stroke-width="2"/>
 <path d="M18 18H150M18 18V40M782 18H650M782 18V40" stroke="{CYAN}" fill="none" opacity=".8"/>
 <circle class="online" cx="42" cy="48" r="5" fill="{YELLOW}"/>
-<text x="58" y="55" class="heading" fill="url(#heading)">{escape(str(data['name']).upper())} // NETRUNNER METRICS</text>
+<text x="58" y="55" class="heading" fill="url(#heading)">{escape(str(data['name']).lower())} // NETRUNNER METRICS</text>
 <text x="760" y="53" text-anchor="end" class="label" fill="{MAGENTA}">LIVE DATA / NC-2077</text>
 <path d="M30 66H770" stroke="#23384b"/>
 {tiles}
