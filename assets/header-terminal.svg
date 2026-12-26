@@ -19,7 +19,7 @@
   <clipPath id="round"><rect width="1000" height="280" rx="15"/></clipPath>
 </defs>
 <style>
-.title{font:600 68px 'Ubuntu Mono','DejaVu Sans Mono','Liberation Mono',monospace;letter-spacing:3px}
+.title{font:700 68px 'Ubuntu Mono','DejaVu Sans Mono','Liberation Mono',monospace;letter-spacing:3px}
 .title-shadow{font:700 68px 'Ubuntu Mono','DejaVu Sans Mono','Liberation Mono',monospace;letter-spacing:3px;opacity:.55}
 .eyebrow{font:700 13px 'Courier New',monospace;letter-spacing:3px}
 .subtitle{font:600 14px 'Courier New',monospace;letter-spacing:2px}
