@@ -1,29 +1,33 @@
 <div align="center">
 
-<img src="assets/header.svg" alt="Header" width="100%"/>
+<img src="assets/header.svg" alt="0xmanda — Night City Netrunner Profile" width="100%"/>
 
 <br/>
 
-![Profile views](https://komarev.com/ghpvc/?username=0xmanda&style=for-the-badge&color=58a6ff&label=PROFILE+VIEWS)
-![Followers](https://img.shields.io/github/followers/0xmanda?style=for-the-badge&color=3fb950&logo=github)
-![Stars](https://img.shields.io/github/stars/0xmanda?style=for-the-badge&color=e3b341&logo=github)
+<img src="https://img.shields.io/badge/NIGHT_CITY-2077-fcee0a?style=for-the-badge&labelColor=07090f" alt="Night City 2077"/>
+<img src="https://img.shields.io/badge/NETRUNNER_STATUS-ONLINE-00f0ff?style=for-the-badge&labelColor=07090f" alt="Netrunner online"/>
+<img src="https://komarev.com/ghpvc/?username=0xmanda&style=for-the-badge&color=fcee0a&label=NC+ACCESS" alt="Profile views"/>
+<img src="https://img.shields.io/github/followers/0xmanda?style=for-the-badge&color=00f0ff&labelColor=07090f&logo=github" alt="Followers"/>
+<img src="https://img.shields.io/github/stars/0xmanda?style=for-the-badge&color=ff2a6d&labelColor=07090f&logo=github" alt="Stars"/>
 
-**Web • Apps • iOS Tweak Development**
+<h1>0XMANDA // NETRUNNER DOSSIER</h1>
+
+<p><strong>WEB & APP DEVELOPER · iOS TWEAK DEVELOPER · DIGITAL BUILDER</strong></p>
 
 </div>
 
 ---
 
-## 👨‍💻 About Me
+## 01 / OPERATOR PROFILE
 
-- 🔭 Website & app developer
-- 🍎 iOS tweak tinkerer: **Objective-C**, **Theos** & **Logos**
-- 🌱 Currently learning: [![Rust](https://img.shields.io/badge/Rust-000000?style=flat-square&logo=rust&logoColor=white)](https://www.rust-lang.org)
-- 💬 Ask me about: iOS tweaks
-- 📫 Contact: *brahmandawijnaya@gmail.com*
+- Building websites, applications, and tools with a focus on practical use.
+- Developing and experimenting with jailbroken iOS tweaks using **Objective-C**, **Theos**, and **Logos**.
+- Working across web, mobile, and system-level customization.
+- Currently exploring **Rust**.
+- Ask me about iOS tweak development.
 
 <details>
-<summary><b>✨ Tiny taste of a Theos tweak (click to open)</b></summary>
+<summary><strong>OPEN SOURCE SHARD // A TASTE OF THEOS + LOGOS</strong></summary>
 
 ```logos
 %hook SpringBoard
@@ -40,96 +44,79 @@
 
 ---
 
-## 🛠️ Tech Stack
+## 02 / TECHNOLOGY LOADOUT
 
-### 🌐 Web
+### WEB SYSTEMS
 
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-00f0ff?style=for-the-badge&logo=css3&logoColor=07090f)
+![JavaScript](https://img.shields.io/badge/JavaScript-fcee0a?style=for-the-badge&logo=javascript&logoColor=07090f)
+![Node.js](https://img.shields.io/badge/Node.js-3fb950?style=for-the-badge&logo=nodedotjs&logoColor=07090f)
 
-### 🧩 Frameworks & Libraries
+### FRAMEWORKS & LIBRARIES
 
-![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
-![Bootstrap](https://img.shields.io/badge/Bootstrap-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
-![Vue.js](https://img.shields.io/badge/Vue.js-4FC08D?style=for-the-badge&logo=vuedotjs&logoColor=white)
-![jQuery](https://img.shields.io/badge/jQuery-0769AD?style=for-the-badge&logo=jquery&logoColor=white)
-![Laravel](https://img.shields.io/badge/Laravel-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)
-![Flask](https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white)
+![React](https://img.shields.io/badge/React-00d8ff?style=for-the-badge&logo=react&logoColor=07090f)
+![Bootstrap](https://img.shields.io/badge/Bootstrap-8957e5?style=for-the-badge&logo=bootstrap&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-00f0ff?style=for-the-badge&logo=tailwindcss&logoColor=07090f)
+![Vue.js](https://img.shields.io/badge/Vue.js-42b883?style=for-the-badge&logo=vuedotjs&logoColor=07090f)
+![jQuery](https://img.shields.io/badge/jQuery-0769ad?style=for-the-badge&logo=jquery&logoColor=white)
+![Laravel](https://img.shields.io/badge/Laravel-ff2a6d?style=for-the-badge&logo=laravel&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-151515?style=for-the-badge&logo=flask&logoColor=fcee0a)
 
-### 📱 Mobile & Apps
+### MOBILE & APP DEVELOPMENT
 
-![Flutter](https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white)
-![Swift](https://img.shields.io/badge/Swift-F05138?style=for-the-badge&logo=swift&logoColor=white)
-![SwiftUI](https://img.shields.io/badge/SwiftUI-0D96F6?style=for-the-badge&logo=swift&logoColor=white)
+![Flutter](https://img.shields.io/badge/Flutter-00c8ff?style=for-the-badge&logo=flutter&logoColor=07090f)
+![Swift](https://img.shields.io/badge/Swift-ff7b36?style=for-the-badge&logo=swift&logoColor=white)
+![SwiftUI](https://img.shields.io/badge/SwiftUI-00f0ff?style=for-the-badge&logo=swift&logoColor=07090f)
 
-### 🍏 iOS Tweak Development
+### iOS TWEAK LAB
 
-![Theos](https://img.shields.io/badge/Theos-8957E5?style=for-the-badge&logo=apple&logoColor=white)
-![Logos](https://img.shields.io/badge/Logos-DA3633?style=for-the-badge&logo=apple&logoColor=white)
-![Jailbreak](https://img.shields.io/badge/iOS_Jailbreak-000000?style=for-the-badge&logo=ios&logoColor=white)
+![Theos](https://img.shields.io/badge/Theos-fcee0a?style=for-the-badge&logo=apple&logoColor=07090f)
+![Logos](https://img.shields.io/badge/Logos-ff2a6d?style=for-the-badge&logo=apple&logoColor=white)
+![Objective-C](https://img.shields.io/badge/Objective--C-00f0ff?style=for-the-badge&logo=apple&logoColor=07090f)
+![Jailbreak](https://img.shields.io/badge/iOS_Jailbreak-151515?style=for-the-badge&logo=ios&logoColor=fcee0a)
 
-### 💬 Programming Languages
+### PROGRAMMING LANGUAGES
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![PHP](https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white)
-![C](https://img.shields.io/badge/C-A8B9CC?style=for-the-badge&logo=c&logoColor=black)
-![C++](https://img.shields.io/badge/C++-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)
-![C#](https://img.shields.io/badge/C%23-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)
-![Objective-C](https://img.shields.io/badge/Objective--C-438EFF?style=for-the-badge&logo=apple&logoColor=white)
-![Lua](https://img.shields.io/badge/Lua-2C2D72?style=for-the-badge&logo=lua&logoColor=white)
-![Rust](https://img.shields.io/badge/Rust_(learning)-000000?style=for-the-badge&logo=rust&logoColor=white)
-
----
-
-## 🧰 Tools I Use
-
-> Beginner-friendly picks, all free and easy to start with. 🌱
-
-### ✍️ Code Editors & IDEs
-
-![VS Code](https://img.shields.io/badge/VS_Code-007ACC?style=for-the-badge&logo=visualstudiocode&logoColor=white)
-![Xcode](https://img.shields.io/badge/Xcode-147EFB?style=for-the-badge&logo=xcode&logoColor=white)
-![Android Studio](https://img.shields.io/badge/Android_Studio-3DDC84?style=for-the-badge&logo=androidstudio&logoColor=white)
-![Notepad++](https://img.shields.io/badge/Notepad++-90E59A?style=for-the-badge&logo=notepadplusplus&logoColor=black)
-![Sublime Text](https://img.shields.io/badge/Sublime_Text-FF9800?style=for-the-badge&logo=sublimetext&logoColor=white)
-
-### 🔀 Version Control
-
-![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
-![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
-![GitHub Desktop](https://img.shields.io/badge/GitHub_Desktop-6E5494?style=for-the-badge&logo=github&logoColor=white)
-
-### 🧪 Dev & Design Helpers
-
-![Postman](https://img.shields.io/badge/Postman-FF6C37?style=for-the-badge&logo=postman&logoColor=white)
-![Figma](https://img.shields.io/badge/Figma-F24E1E?style=for-the-badge&logo=figma&logoColor=white)
-![XAMPP](https://img.shields.io/badge/XAMPP-FB7A24?style=for-the-badge&logo=xampp&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
-![Terminal](https://img.shields.io/badge/Terminal-4D4D4D?style=for-the-badge&logo=gnubash&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3776ab?style=for-the-badge&logo=python&logoColor=white)
+![PHP](https://img.shields.io/badge/PHP-777bb4?style=for-the-badge&logo=php&logoColor=white)
+![C](https://img.shields.io/badge/C-00f0ff?style=for-the-badge&logo=c&logoColor=07090f)
+![C++](https://img.shields.io/badge/C++-00599c?style=for-the-badge&logo=cplusplus&logoColor=white)
+![C#](https://img.shields.io/badge/C%23-8957e5?style=for-the-badge&logo=dotnet&logoColor=white)
+![Lua](https://img.shields.io/badge/Lua-2c2d72?style=for-the-badge&logo=lua&logoColor=white)
+![Rust](https://img.shields.io/badge/Rust-151515?style=for-the-badge&logo=rust&logoColor=fcee0a)
 
 ---
 
-## 💻 Operating Systems
+## 03 / FIELD EQUIPMENT
 
-![Windows](https://img.shields.io/badge/Windows-0078D4?style=for-the-badge&logo=windows11&logoColor=white)
-![Arch Linux](https://img.shields.io/badge/Arch_Linux-1793D1?style=for-the-badge&logo=archlinux&logoColor=white)
-![macOS](https://img.shields.io/badge/macOS-000000?style=for-the-badge&logo=apple&logoColor=white)
-![Hackintosh](https://img.shields.io/badge/Hackintosh-1F6FEB?style=for-the-badge&logo=apple&logoColor=white)
+![VS Code](https://img.shields.io/badge/VS_Code-007acc?style=for-the-badge&logo=visualstudiocode&logoColor=white)
+![Xcode](https://img.shields.io/badge/Xcode-147efb?style=for-the-badge&logo=xcode&logoColor=white)
+![Android Studio](https://img.shields.io/badge/Android_Studio-3ddc84?style=for-the-badge&logo=androidstudio&logoColor=07090f)
+![Git](https://img.shields.io/badge/Git-f05032?style=for-the-badge&logo=git&logoColor=white)
+![GitHub](https://img.shields.io/badge/GitHub-151515?style=for-the-badge&logo=github&logoColor=fcee0a)
+![Postman](https://img.shields.io/badge/Postman-ff6c37?style=for-the-badge&logo=postman&logoColor=white)
+![Figma](https://img.shields.io/badge/Figma-f24e1e?style=for-the-badge&logo=figma&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ed?style=for-the-badge&logo=docker&logoColor=white)
+
+### OPERATING SYSTEMS
+
+![Windows](https://img.shields.io/badge/Windows-0078d4?style=for-the-badge&logo=windows11&logoColor=white)
+![Arch Linux](https://img.shields.io/badge/Arch_Linux-1793d1?style=for-the-badge&logo=archlinux&logoColor=white)
+![macOS](https://img.shields.io/badge/macOS-151515?style=for-the-badge&logo=apple&logoColor=fcee0a)
+![Hackintosh](https://img.shields.io/badge/Hackintosh-151515?style=for-the-badge&logo=apple&logoColor=00f0ff)
 
 ---
 
-## 📊 GitHub Stats
+## 04 / NETRUNNER METRICS
 
 <div align="center">
-  <img src="assets/stats.svg" alt="GitHub Stats" width="100%"/>
+  <img src="assets/stats.svg" alt="0xmanda GitHub statistics" width="100%"/>
 </div>
 
 ---
 
-## 🚀 Latest Projects
+## 05 / RECENT CONTRACTS
 
 <!--REPOS:START-->
 | Repo | Description | Language | Stars | Created |
@@ -141,11 +128,11 @@
 
 <div align="center">
 
-### 🤝 Let's Connect
+## 06 / ESTABLISH CONNECTION
 
-[![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:brahmandawijnaya@gmail.com)
-[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/0xmanda)
+<a href="mailto:brahmandawijnaya@gmail.com"><img src="https://img.shields.io/badge/EMAIL-ff2a6d?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"/></a>
+<a href="https://github.com/0xmanda"><img src="https://img.shields.io/badge/GITHUB-fcee0a?style=for-the-badge&logo=github&logoColor=07090f" alt="GitHub"/></a>
 
-<sub>Header, stats, and project table are generated automatically with Python (GitHub Actions).</sub>
+<sub>PROFILE SYSTEM // Header, statistics, and recent contracts are generated automatically with Python and GitHub Actions.</sub>
 
 </div>
