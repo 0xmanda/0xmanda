@@ -345,7 +345,7 @@ def update_readme(recent, path="README.md"):
 
 if __name__ == "__main__":
     os.makedirs("assets", exist_ok=True)
-    with open("assets/header.svg", "w", encoding="utf-8") as file:
+    with open("assets/header-terminal.svg", "w", encoding="utf-8") as file:
         file.write(header_svg())
     print("OK: assets/header.svg")
 
@@ -353,12 +353,12 @@ if __name__ == "__main__":
         profile_data = fetch()
     except Exception as error:
         print(f"FAILED to fetch GitHub data: {error}", file=sys.stderr)
-        if not os.path.exists("assets/stats.svg"):
-            with open("assets/stats.svg", "w", encoding="utf-8") as file:
+        if not os.path.exists("assets/stats-terminal.svg"):
+            with open("assets/stats-terminal.svg", "w", encoding="utf-8") as file:
                 file.write(stats_svg())
         sys.exit(1)
 
-    with open("assets/stats.svg", "w", encoding="utf-8") as file:
+    with open("assets/stats-terminal.svg", "w", encoding="utf-8") as file:
         file.write(stats_svg(profile_data))
     update_readme(profile_data["recent"])
     print("OK: assets/stats.svg, README.md")
