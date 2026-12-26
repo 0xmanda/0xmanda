@@ -19,8 +19,8 @@
   <clipPath id="round"><rect width="1000" height="280" rx="15"/></clipPath>
 </defs>
 <style>
-.title{font:900 66px 'Arial Black','Segoe UI',Arial,sans-serif;letter-spacing:4px}
-.title-shadow{font:900 66px 'Arial Black','Segoe UI',Arial,sans-serif;letter-spacing:4px;opacity:.55}
+.title{font:700 68px 'Ubuntu Mono','DejaVu Sans Mono','Liberation Mono',monospace;letter-spacing:3px}
+.title-shadow{font:700 68px 'Ubuntu Mono','DejaVu Sans Mono','Liberation Mono',monospace;letter-spacing:3px;opacity:.55}
 .eyebrow{font:700 13px 'Courier New',monospace;letter-spacing:3px}
 .subtitle{font:600 14px 'Courier New',monospace;letter-spacing:2px}
 .tagline{font:700 20px 'Courier New',monospace;fill:#f4f7fb}
@@ -47,8 +47,8 @@
   <rect x="811" y="37" width="132" height="28" rx="2" fill="#101b24" stroke="#fcee0a"/>
   <circle class="status-light" cx="827" cy="51" r="4" fill="#fcee0a"/>
   <text x="839" y="55" class="eyebrow" fill="#fcee0a" style="font-size:10px;letter-spacing:1px">PROFILE ONLINE</text>
-  <text x="60" y="128" class="title-shadow" fill="#ff2a6d">0XMANDA</text>
-  <text x="56" y="124" class="title" fill="url(#neon-title)">0XMANDA</text>
+  <text x="60" y="128" class="title-shadow" fill="#ff2a6d">0xmanda</text>
+  <text x="56" y="124" class="title" fill="url(#neon-title)">0xmanda</text>
   <text x="60" y="151" class="subtitle" fill="#00f0ff">WEB / APP DEVELOPER  ·  iOS TWEAK ENGINEER</text>
   <clipPath id="text-clip-0"><rect class="clip0" x="58" y="174" width="0" height="40"/></clipPath><text x="58" y="202" class="tagline" clip-path="url(#text-clip-0)">WEB / APP DEVELOPER</text><g class="caret0" opacity="0"><rect x="58" y="180" width="3" height="27" rx="1" fill="#00f0ff"/></g><clipPath id="text-clip-1"><rect class="clip1" x="58" y="174" width="0" height="40"/></clipPath><text x="58" y="202" class="tagline" clip-path="url(#text-clip-1)">OBJECTIVE-C / THEOS / LOGOS</text><g class="caret1" opacity="0"><rect x="58" y="180" width="3" height="27" rx="1" fill="#00f0ff"/></g><clipPath id="text-clip-2"><rect class="clip2" x="58" y="174" width="0" height="40"/></clipPath><text x="58" y="202" class="tagline" clip-path="url(#text-clip-2)">FLUTTER / SWIFT / SWIFTUI</text><g class="caret2" opacity="0"><rect x="58" y="180" width="3" height="27" rx="1" fill="#00f0ff"/></g><clipPath id="text-clip-3"><rect class="clip3" x="58" y="174" width="0" height="40"/></clipPath><text x="58" y="202" class="tagline" clip-path="url(#text-clip-3)">PHP / PYTHON / JAVASCRIPT</text><g class="caret3" opacity="0"><rect x="58" y="180" width="3" height="27" rx="1" fill="#00f0ff"/></g><clipPath id="text-clip-4"><rect class="clip4" x="58" y="174" width="0" height="40"/></clipPath><text x="58" y="202" class="tagline" clip-path="url(#text-clip-4)">BUILDING TOOLS FOR THE REAL WORLD</text><g class="caret4" opacity="0"><rect x="58" y="180" width="3" height="27" rx="1" fill="#00f0ff"/></g><clipPath id="text-clip-5"><rect class="clip5" x="58" y="174" width="0" height="40"/></clipPath><text x="58" y="202" class="tagline" clip-path="url(#text-clip-5)">WELCOME TO MY NIGHT CITY</text><g class="caret5" opacity="0"><rect x="58" y="180" width="3" height="27" rx="1" fill="#00f0ff"/></g>
   <path d="M58 220H430" stroke="#fcee0a" stroke-width="2"/>
