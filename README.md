@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/header.svg" alt="0xmanda — Night City Netrunner Profile" width="100%"/>
+<img src="assets/header-terminal.svg" alt="0xmanda — Night City Netrunner Profile" width="100%"/>
 
 <br/>
 
@@ -10,7 +10,7 @@
 <img src="https://img.shields.io/github/followers/0xmanda?style=for-the-badge&color=00f0ff&labelColor=07090f&logo=github" alt="Followers"/>
 <img src="https://img.shields.io/github/stars/0xmanda?style=for-the-badge&color=ff2a6d&labelColor=07090f&logo=github" alt="Stars"/>
 
-<h1>0XMANDA // NETRUNNER DOSSIER</h1>
+<h1><code>0xmanda // NETRUNNER DOSSIER</code></h1>
 
 <p><strong>WEB & APP DEVELOPER · iOS TWEAK DEVELOPER · DIGITAL BUILDER</strong></p>
 
@@ -111,7 +111,7 @@
 ## 04 / NETRUNNER METRICS
 
 <div align="center">
-  <img src="assets/stats.svg" alt="0xmanda GitHub statistics" width="100%"/>
+  <img src="assets/stats-terminal.svg" alt="0xmanda GitHub statistics" width="100%"/>
 </div>
 
 ---
