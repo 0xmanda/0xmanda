@@ -1,204 +1,364 @@
-"""Pure Python: generate animated SVGs (CSS inside the SVG) + update the project table in README.md.
-Usage: GH_USER=username [GITHUB_TOKEN=xxx] python generate.py
-Uses only the Python standard library."""
-import datetime, json, os, random, re, sys, urllib.request
+"""Generate the Cyberpunk 2077-inspired GitHub profile visuals and project table.
+Usage: GH_USER=username GITHUB_TOKEN=xxx python generate.py
+Uses only the Python standard library.
+"""
+import datetime
+import json
+import os
+import random
+import re
+import sys
+import urllib.request
 from collections import Counter
 from html import escape
 
 USER = os.environ.get("GH_USER", "0xmanda")
 TOKEN = os.environ.get("GITHUB_TOKEN")
-RECENT_COUNT = 5  # jumlah repo di tabel "Latest Projects"
-# repo yang tidak ditampilkan di tabel (repo profil ini dan repo website/portofolio)
+RECENT_COUNT = 5
 EXCLUDE = {USER.lower(), f"{USER}.github.io".lower()}
+
+YELLOW = "#fcee0a"
+CYAN = "#00f0ff"
+MAGENTA = "#ff2a6d"
+DARK = "#07090f"
+PANEL = "#0b1220"
+
 TAGLINES = [
-    "Website & App Developer",
-    "CSS • JavaScript • Python",
-    "Flutter • Swift • SwiftUI",
-    "PHP • C • C++ • C# • Lua",
-    "Objective-C • Theos • Logos",
-    "Hackintosh • OpenCore • macOS",
-    "React • Bootstrap • Tailwind CSS",
-    "Building things that people use",
+    "WEB / APP DEVELOPER",
+    "OBJECTIVE-C / THEOS / LOGOS",
+    "FLUTTER / SWIFT / SWIFTUI",
+    "PHP / PYTHON / JAVASCRIPT",
+    "BUILDING TOOLS FOR THE REAL WORLD",
+    "WELCOME TO MY NIGHT CITY",
 ]
+
 
 # ---------- GitHub API ----------
 def api(url):
     req = urllib.request.Request(url, headers={
-        "Accept": "application/vnd.github+json", "User-Agent": "profile-gen"})
+        "Accept": "application/vnd.github+json",
+        "User-Agent": "0xmanda-profile-generator",
+    })
     if TOKEN:
         req.add_header("Authorization", f"Bearer {TOKEN}")
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return json.load(r)
+    with urllib.request.urlopen(req, timeout=30) as response:
+        return json.load(response)
+
 
 def fetch():
     user = api(f"https://api.github.com/users/{USER}")
-    repos = api(f"https://api.github.com/users/{USER}/repos?per_page=100&type=owner&sort=created&direction=desc")
-    repos = [r for r in repos if not r["fork"]]
-    langs = Counter(r["language"] for r in repos if r["language"])
-    recent = sorted((r for r in repos if r["name"].lower() not in EXCLUDE),
-                    key=lambda r: r["created_at"] or "", reverse=True)[:RECENT_COUNT]
+    repos = api(
+        f"https://api.github.com/users/{USER}/repos"
+        "?per_page=100&type=owner&sort=created&direction=desc"
+    )
+    repos = [repo for repo in repos if not repo["fork"]]
+    languages = Counter(repo["language"] for repo in repos if repo["language"])
+    recent = sorted(
+        (repo for repo in repos if repo["name"].lower() not in EXCLUDE),
+        key=lambda repo: repo["created_at"] or "",
+        reverse=True,
+    )[:RECENT_COUNT]
     return {
         "name": user.get("name") or USER,
         "repos": user["public_repos"],
         "followers": user["followers"],
-        "stars": sum(r["stargazers_count"] for r in repos),
-        "langs": langs.most_common(5),
+        "stars": sum(repo["stargazers_count"] for repo in repos),
+        "langs": languages.most_common(5),
         "recent": recent,
     }
 
+
 # ---------- Header SVG ----------
 def header_svg():
-    W, H = 900, 240
-    n = len(TAGLINES)
-    win, cycle = 100 / n, 3 * n
-    css, body = "", ""
-    for i, text in enumerate(TAGLINES):
-        w = round(len(text) * 13.2) + 8
-        s, e, end = i * win, i * win + win * 0.55, (i + 1) * win
-        pre = max(s - 0.01, 0)
+    width, height = 1000, 280
+    count = len(TAGLINES)
+    segment = 100 / count
+    cycle = 3 * count
+    css, typewriter = "", ""
+
+    for index, tagline in enumerate(TAGLINES):
+        text_width = round(len(tagline) * 13.2) + 10
+        start = index * segment
+        finish = start + segment * 0.55
+        end = (index + 1) * segment
+        previous = max(start - 0.01, 0)
+
         css += (
-            f"@keyframes t{i}{{0%,{s:.2f}%{{width:0}}{e:.2f}%,{end-0.5:.2f}%{{width:{w}px}}{end:.2f}%,100%{{width:0}}}}"
-            f".c{i}{{animation:t{i} {cycle}s steps({len(text)},end) infinite}}"
-            f"@keyframes m{i}{{0%,{pre:.2f}%{{opacity:0;transform:translateX(0)}}"
-            f"{s:.2f}%{{opacity:1;transform:translateX(0)}}"
-            f"{e:.2f}%,{end-0.5:.2f}%{{opacity:1;transform:translateX({w}px)}}"
+            f"@keyframes type{index}{{0%,{start:.2f}%{{width:0}}"
+            f"{finish:.2f}%,{end - 0.5:.2f}%{{width:{text_width}px}}"
+            f"{end:.2f}%,100%{{width:0}}}}"
+            f".clip{index}{{animation:type{index} {cycle}s steps({len(tagline)},end) infinite}}"
+            f"@keyframes caret{index}{{0%,{previous:.2f}%{{opacity:0;transform:translateX(0)}}"
+            f"{start:.2f}%{{opacity:1;transform:translateX(0)}}"
+            f"{finish:.2f}%,{end - 0.5:.2f}%{{opacity:1;transform:translateX({text_width}px)}}"
             f"{end:.2f}%,100%{{opacity:0;transform:translateX(0)}}}}"
-            f".m{i}{{animation:m{i} {cycle}s steps({len(text)},end) infinite}}"
+            f".caret{index}{{animation:caret{index} {cycle}s steps({len(tagline)},end) infinite}}"
         )
-        body += (
-            f'<clipPath id="k{i}"><rect class="c{i}" x="60" y="108" height="40" width="0"/></clipPath>'
-            f'<text x="60" y="138" class="line" clip-path="url(#k{i})">{escape(text)}</text>'
-            f'<g class="m{i}" opacity="0"><rect class="blink" x="60" y="116" width="3" height="26" rx="1.5" fill="#58a6ff"/></g>'
+        typewriter += (
+            f'<clipPath id="text-clip-{index}"><rect class="clip{index}" '
+            f'x="58" y="174" width="0" height="40"/></clipPath>'
+            f'<text x="58" y="202" class="tagline" clip-path="url(#text-clip-{index})">'
+            f'{escape(tagline)}</text>'
+            f'<g class="caret{index}" opacity="0"><rect x="58" y="180" width="3" '
+            f'height="27" rx="1" fill="{CYAN}"/></g>'
         )
-    rnd = random.Random(7)
-    dots = ""
-    for _ in range(20):
-        x, y, r = rnd.randint(20, 880), rnd.randint(15, 160), rnd.choice([1.5, 2, 2.5, 3])
-        dots += (f'<circle class="dot" cx="{x}" cy="{y}" r="{r}" fill="#9ecbff" '
-                 f'style="animation-delay:-{rnd.uniform(0,4):.1f}s;animation-duration:{rnd.uniform(3,6):.1f}s"/>')
-    wave = lambda y: (f"M0 {y} Q112 {y-30} 225 {y} T450 {y} T675 {y} T900 {y} T1125 {y} T1350 {y} V240 H0Z")
+
+    rng = random.Random(2077)
+    particles = ""
+    for _ in range(28):
+        x = rng.randint(18, 980)
+        y = rng.randint(15, 235)
+        radius = rng.choice([1, 1.5, 2, 2.5])
+        delay = rng.uniform(0, 5)
+        duration = rng.uniform(2.5, 5.5)
+        particles += (
+            f'<circle class="particle" cx="{x}" cy="{y}" r="{radius}" '
+            f'fill="{CYAN}" style="animation-delay:-{delay:.1f}s;'
+            f'animation-duration:{duration:.1f}s"/>'
+        )
+
+    buildings = ""
+    skyline = [
+        (0, 38, 75), (44, 48, 106), (100, 34, 68), (143, 55, 126),
+        (207, 40, 87), (255, 58, 112), (322, 35, 72), (366, 54, 138),
+        (430, 38, 91), (476, 52, 116), (536, 35, 75), (580, 56, 132),
+        (645, 40, 94), (693, 50, 119), (751, 36, 80), (794, 58, 143),
+        (860, 38, 91), (906, 48, 111), (962, 38, 76),
+    ]
+    for index, (x, building_width, building_height) in enumerate(skyline):
+        y = 248 - building_height
+        fill = "#0b1422" if index % 2 else "#101327"
+        buildings += (
+            f'<rect x="{x}" y="{y}" width="{building_width}" '
+            f'height="{building_height}" fill="{fill}" stroke="#14263a" stroke-width="1"/>'
+        )
+        for row in range(max(1, building_height // 22)):
+            for col in range(max(1, building_width // 15)):
+                wx = x + 7 + col * 14
+                wy = y + 10 + row * 20
+                if wx < x + building_width - 3 and wy < 244:
+                    color = YELLOW if (index + row + col) % 5 == 0 else CYAN
+                    buildings += (
+                        f'<rect x="{wx}" y="{wy}" width="4" height="7" '
+                        f'fill="{color}" opacity=".32"/>'
+                    )
+
     static_css = """
-.title{font:800 40px 'Segoe UI',Arial,sans-serif;animation:float 3s ease-in-out infinite alternate}
-.line{font:600 22px 'Courier New',monospace;fill:#e6edf3}
-.ghost{font:800 110px 'Courier New',monospace;fill:#fff;opacity:.05}
-.blink{animation:blink 1s steps(1) infinite}
-.dot{animation-name:tw;animation-timing-function:ease-in-out;animation-iteration-count:infinite;animation-direction:alternate;opacity:.15}
-.w1{animation:wv 7s linear infinite}
-.w2{animation:wv 11s linear infinite reverse}
-@keyframes wv{to{transform:translateX(-450px)}}
-@keyframes blink{50%{opacity:0}}
-@keyframes float{from{transform:translateY(0)}to{transform:translateY(-4px)}}
-@keyframes tw{from{opacity:.1;transform:translateY(0)}to{opacity:.9;transform:translateY(-8px)}}
+.title{font:900 66px 'Arial Black','Segoe UI',Arial,sans-serif;letter-spacing:4px}
+.title-shadow{font:900 66px 'Arial Black','Segoe UI',Arial,sans-serif;letter-spacing:4px;opacity:.55}
+.eyebrow{font:700 13px 'Courier New',monospace;letter-spacing:3px}
+.subtitle{font:600 14px 'Courier New',monospace;letter-spacing:2px}
+.tagline{font:700 20px 'Courier New',monospace;fill:#f4f7fb}
+.particle{opacity:.18;animation:twinkle 3s ease-in-out infinite alternate}
+.scan{opacity:.12}
+.wave-a{animation:wave 8s linear infinite}
+.wave-b{animation:wave 12s linear infinite reverse}
+.status-light{animation:blink 1.3s steps(1) infinite}
+@keyframes wave{to{transform:translateX(-500px)}}
+@keyframes blink{50%{opacity:.15}}
+@keyframes twinkle{from{opacity:.12;transform:translateY(0)}to{opacity:.8;transform:translateY(-7px)}}
 """
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">
 <defs>
-<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f0c29"/><stop offset=".5" stop-color="#302b63"/><stop offset="1" stop-color="#24243e"/></linearGradient>
-<linearGradient id="tg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#58a6ff"/><stop offset=".55" stop-color="#d2a8ff"/><stop offset="1" stop-color="#ff7eb6"/></linearGradient>
-<clipPath id="round"><rect width="{W}" height="{H}" rx="20"/></clipPath>
+  <linearGradient id="night-bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#05070d"/>
+    <stop offset=".55" stop-color="#0b1020"/>
+    <stop offset="1" stop-color="#1c0a20"/>
+  </linearGradient>
+  <linearGradient id="neon-title" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="{YELLOW}"/>
+    <stop offset=".52" stop-color="#fff58a"/>
+    <stop offset="1" stop-color="{CYAN}"/>
+  </linearGradient>
+  <pattern id="city-grid" width="42" height="42" patternUnits="userSpaceOnUse">
+    <path d="M42 0H0V42" fill="none" stroke="#1c3448" stroke-width="1"/>
+  </pattern>
+  <pattern id="scanlines" width="3" height="5" patternUnits="userSpaceOnUse">
+    <rect width="3" height="1" fill="#d7faff"/>
+  </pattern>
+  <clipPath id="round"><rect width="{width}" height="{height}" rx="15"/></clipPath>
 </defs>
 <style>{static_css}{css}</style>
 <g clip-path="url(#round)">
-<rect width="{W}" height="{H}" fill="url(#bg)"/>
-{dots}
-<text x="640" y="170" class="ghost">&lt;/&gt;</text>
-<g class="w1"><path d="{wave(200)}" fill="#58a6ff" opacity=".18"/></g>
-<g class="w2"><path d="{wave(215)}" fill="#d2a8ff" opacity=".18"/></g>
-<text x="60" y="80" class="title" fill="url(#tg)">Hi, I'm {escape(USER)} 👋</text>
-{body}
+  <rect width="{width}" height="{height}" fill="url(#night-bg)"/>
+  <rect width="{width}" height="{height}" fill="url(#city-grid)" opacity=".48"/>
+  <path d="M0 210L210 125L390 205L560 105L760 205L1000 105V280H0Z" fill="#09101b" opacity=".65"/>
+  {particles}
+  {buildings}
+  <path class="wave-a" d="M0 237L250 237L310 222L365 237L600 237L660 215L720 237L1000 237V280H0Z" fill="{CYAN}" opacity=".08"/>
+  <path class="wave-b" d="M0 248L300 248L360 232L420 248L700 248L770 228L830 248L1000 248V280H0Z" fill="{MAGENTA}" opacity=".12"/>
+  <rect width="{width}" height="{height}" fill="url(#scanlines)" class="scan"/>
+  <path d="M35 30H250M35 30V54M965 30H750M965 30V54M35 250H250M35 250V226M965 250H750M965 250V226" fill="none" stroke="{CYAN}" stroke-width="1.5" opacity=".75"/>
+  <text x="58" y="52" class="eyebrow" fill="{CYAN}">NIGHT CITY // 2077 // PERSONAL DATA TERMINAL</text>
+  <rect x="811" y="37" width="132" height="28" rx="2" fill="#101b24" stroke="{YELLOW}"/>
+  <circle class="status-light" cx="827" cy="51" r="4" fill="{YELLOW}"/>
+  <text x="839" y="55" class="eyebrow" fill="{YELLOW}" style="font-size:10px;letter-spacing:1px">PROFILE ONLINE</text>
+  <text x="60" y="128" class="title-shadow" fill="{MAGENTA}">0XMANDA</text>
+  <text x="56" y="124" class="title" fill="url(#neon-title)">0XMANDA</text>
+  <text x="60" y="151" class="subtitle" fill="{CYAN}">WEB / APP DEVELOPER  ·  iOS TWEAK ENGINEER</text>
+  {typewriter}
+  <path d="M58 220H430" stroke="{YELLOW}" stroke-width="2"/>
+  <text x="58" y="245" class="eyebrow" fill="#a6b7c9" style="font-size:10px;letter-spacing:1.5px">ACCESS GRANTED // BUILDING THE FUTURE, ONE COMMIT AT A TIME</text>
+  <text x="945" y="245" text-anchor="end" class="eyebrow" fill="{MAGENTA}" style="font-size:10px">ID: 0X-2077</text>
 </g>
-<rect x=".5" y=".5" width="{W-1}" height="{H-1}" rx="20" fill="none" stroke="#3b3f6b"/>
+<rect x=".5" y=".5" width="{width-1}" height="{height-1}" rx="15" fill="none" stroke="{CYAN}" stroke-opacity=".7"/>
 </svg>"""
 
-# ---------- Stats SVG ----------
-def stats_svg(d=None):
-    d = d or {"name": USER, "repos": "–", "stars": "–", "followers": "–", "langs": []}
-    pal = [("#58a6ff", "#1f6feb"), ("#3fb950", "#238636"), ("#d2a8ff", "#8957e5"),
-           ("#ff7b72", "#da3633"), ("#e3b341", "#9e6a03")]
-    tiles_def = [("📦", "Repositories", d["repos"], "#58a6ff"),
-                 ("⭐", "Total Stars", d["stars"], "#e3b341"),
-                 ("👥", "Followers", d["followers"], "#3fb950")]
+
+# ---------- Statistics SVG ----------
+def stats_svg(data=None):
+    data = data or {
+        "name": USER,
+        "repos": "—",
+        "stars": "—",
+        "followers": "—",
+        "langs": [],
+    }
+    palette = [
+        (YELLOW, "#b7a900"),
+        (CYAN, "#087f91"),
+        (MAGENTA, "#9c1644"),
+        ("#b3ff5c", "#448d22"),
+        ("#b58cff", "#6840a5"),
+    ]
+    tiles_data = [
+        ("PUBLIC REPOSITORIES", data["repos"], YELLOW),
+        ("TOTAL STARS", data["stars"], CYAN),
+        ("FOLLOWERS", data["followers"], MAGENTA),
+    ]
+
     tiles = ""
-    for i, (ic, lb, v, c) in enumerate(tiles_def):
-        x = 30 + i * 255
+    for index, (label, value, accent) in enumerate(tiles_data):
+        x = 30 + index * 255
         tiles += (
-            f'<g class="tile" style="animation-delay:{i*0.2}s">'
-            f'<rect x="{x}" y="75" width="235" height="95" rx="14" fill="#161b22" stroke="#30363d"/>'
-            f'<rect x="{x+14}" y="75" width="207" height="4" rx="2" fill="{c}"/>'
-            f'<text x="{x+20}" y="127" class="num" fill="{c}">{v}</text>'
-            f'<text x="{x+20}" y="154" class="lbl">{ic} {lb}</text></g>')
-    langs = d["langs"]
-    total = sum(c for _, c in langs) or 1
-    defs, rows = "", ""
-    for i, (lang, cnt) in enumerate(langs):
-        y = 236 + i * 34
-        w = max(8, int(500 * cnt / total))
-        a, b = pal[i % 5]
-        defs += f'<linearGradient id="g{i}" x1="0" x2="1"><stop offset="0" stop-color="{a}"/><stop offset="1" stop-color="{b}"/></linearGradient>'
+            f'<g class="tile" style="animation-delay:{index * 0.16}s">'
+            f'<rect x="{x}" y="78" width="235" height="96" rx="5" '
+            f'fill="{PANEL}" stroke="{accent}" stroke-opacity=".65"/>'
+            f'<path d="M{x} 78H{x + 70}L{x + 82} 84H{x + 235}" '
+            f'fill="none" stroke="{accent}" stroke-width="3"/>'
+            f'<text x="{x + 18}" y="132" class="number" fill="{accent}">{escape(str(value))}</text>'
+            f'<text x="{x + 18}" y="156" class="label">{escape(label)}</text>'
+            f'</g>'
+        )
+
+    languages = data["langs"]
+    total = sum(count for _, count in languages) or 1
+    gradients, rows = "", ""
+    for index, (language, count) in enumerate(languages):
+        y = 238 + index * 34
+        bar_width = max(8, int(500 * count / total))
+        start_color, end_color = palette[index % len(palette)]
+        gradients += (
+            f'<linearGradient id="language-{index}" x1="0" x2="1">'
+            f'<stop offset="0" stop-color="{start_color}"/>'
+            f'<stop offset="1" stop-color="{end_color}"/>'
+            f'</linearGradient>'
+        )
         rows += (
-            f'<text x="40" y="{y+12}" class="lbl2">{escape(lang)}</text>'
-            f'<rect x="170" y="{y}" width="500" height="14" rx="7" fill="#21262d"/>'
-            f'<rect class="bar" x="170" y="{y}" height="14" rx="7" fill="url(#g{i})" '
-            f'style="--w:{w}px;animation-delay:{0.6+i*0.2}s"/>'
-            f'<text x="690" y="{y+12}" class="lbl2">{round(100*cnt/total)}%</text>')
-    if not langs:
-        rows = '<text x="40" y="248" class="lbl">Language data appears after the Python workflow runs.</text>'
-    H = 236 + max(len(langs), 1) * 34 + 38
+            f'<text x="40" y="{y + 12}" class="language">{escape(language)}</text>'
+            f'<rect x="185" y="{y}" width="500" height="13" rx="2" fill="#172231"/>'
+            f'<rect class="bar" x="185" y="{y}" height="13" rx="2" '
+            f'fill="url(#language-{index})" style="--bar-width:{bar_width}px;'
+            f'animation-delay:{0.5 + index * 0.15}s"/>'
+            f'<text x="704" y="{y + 12}" class="percentage">{round(100 * count / total)}%</text>'
+        )
+
+    if not languages:
+        rows = (
+            '<text x="40" y="252" class="label">'
+            'Language data will appear after the profile workflow runs.</text>'
+        )
+
+    height = 238 + max(len(languages), 1) * 34 + 42
     today = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="800" height="{H}" viewBox="0 0 800 {H}">
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="800" height="{height}" viewBox="0 0 800 {height}">
 <defs>
-<linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#58a6ff"/><stop offset=".5" stop-color="#d2a8ff"/><stop offset="1" stop-color="#ff7eb6"/></linearGradient>
-<linearGradient id="hd" x1="0" x2="1"><stop offset="0" stop-color="#58a6ff"/><stop offset="1" stop-color="#d2a8ff"/></linearGradient>
-{defs}
+  <linearGradient id="frame" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="{YELLOW}"/>
+    <stop offset=".5" stop-color="{CYAN}"/>
+    <stop offset="1" stop-color="{MAGENTA}"/>
+  </linearGradient>
+  <linearGradient id="heading" x1="0" x2="1">
+    <stop offset="0" stop-color="{YELLOW}"/>
+    <stop offset="1" stop-color="{CYAN}"/>
+  </linearGradient>
+  {gradients}
 </defs>
 <style>
-.hd{{font:800 22px 'Segoe UI',Arial,sans-serif}}
-.num{{font:800 36px 'Segoe UI',Arial,sans-serif}}
-.lbl{{font:500 14px 'Segoe UI',Arial,sans-serif;fill:#8b949e}}
-.lbl2{{font:600 14px 'Segoe UI',Arial,sans-serif;fill:#c9d1d9}}
-.sec{{font:700 15px 'Segoe UI',Arial,sans-serif;fill:#c9d1d9;letter-spacing:1px}}
-.tile{{opacity:0;animation:rise .7s ease forwards}}
-.bar{{width:0;animation:grow 1.2s cubic-bezier(.2,.8,.2,1) forwards}}
-.pulse{{animation:pulse 2s ease-in-out infinite}}
-@keyframes rise{{from{{opacity:0;transform:translateY(14px)}}to{{opacity:1;transform:none}}}}
-@keyframes grow{{to{{width:var(--w)}}}}
+.heading{{font:800 21px 'Arial Black','Segoe UI',Arial,sans-serif;letter-spacing:1px}}
+.number{{font:900 36px 'Arial Black','Segoe UI',Arial,sans-serif}}
+.label{{font:600 12px 'Courier New',monospace;fill:#9eafc2;letter-spacing:1px}}
+.language{{font:600 14px 'Courier New',monospace;fill:#e4edf7}}
+.percentage{{font:700 13px 'Courier New',monospace;fill:{CYAN}}}
+.tile{{opacity:0;animation:rise .65s ease forwards}}
+.bar{{width:0;animation:grow 1.15s cubic-bezier(.2,.8,.2,1) forwards}}
+.online{{animation:pulse 1.8s ease-in-out infinite}}
+@keyframes rise{{from{{opacity:0;transform:translateY(12px)}}to{{opacity:1;transform:none}}}}
+@keyframes grow{{to{{width:var(--bar-width)}}}}
 @keyframes pulse{{50%{{opacity:.25}}}}
 </style>
-<rect x="1" y="1" width="798" height="{H-2}" rx="18" fill="#0d1117" stroke="url(#bd)" stroke-width="2"/>
-<circle class="pulse" cx="40" cy="42" r="5" fill="#3fb950"/>
-<text x="56" y="49" class="hd" fill="url(#hd)">{escape(str(d['name']))} · GitHub Stats</text>
-<rect x="30" y="62" width="740" height="1" fill="#30363d"/>
+<rect x="1" y="1" width="798" height="{height-2}" rx="8" fill="{DARK}" stroke="url(#frame)" stroke-width="2"/>
+<path d="M18 18H150M18 18V40M782 18H650M782 18V40" stroke="{CYAN}" fill="none" opacity=".8"/>
+<circle class="online" cx="42" cy="48" r="5" fill="{YELLOW}"/>
+<text x="58" y="55" class="heading" fill="url(#heading)">{escape(str(data['name']).upper())} // NETRUNNER METRICS</text>
+<text x="760" y="53" text-anchor="end" class="label" fill="{MAGENTA}">LIVE DATA / NC-2077</text>
+<path d="M30 66H770" stroke="#23384b"/>
 {tiles}
-<text x="40" y="212" class="sec">TOP LANGUAGES</text>
+<text x="40" y="218" class="label" fill="{YELLOW}">01 / TOP LANGUAGES</text>
 {rows}
-<text x="40" y="{H-16}" class="lbl">Auto-updated with Python • {today}</text>
+<text x="40" y="{height-16}" class="label">SYSTEM UPDATE // PYTHON + GITHUB ACTIONS // {today}</text>
 </svg>"""
 
-# ---------- Update the "Latest Projects" table in README.md ----------
+
+# ---------- Update the recent-projects table ----------
 def update_readme(recent, path="README.md"):
     rows = []
-    for r in recent:
-        desc = (r["description"] or "-").replace("|", "\\|")
-        rows.append(f"| [{r['name']}]({r['html_url']}) | {desc} | "
-                    f"{r['language'] or '-'} | ⭐ {r['stargazers_count']} | {r['created_at'][:10]} |")
-    table = "\n".join(["| Repo | Description | Language | Stars | Created |", "|---|---|---|---|---|", *rows])
-    md = open(path, encoding="utf-8").read()
-    pattern = re.compile(r"<!--REPOS:START-->.*?<!--REPOS:END-->", re.S)
-    if not pattern.search(md):
+    for repo in recent:
+        description = (repo["description"] or "-").replace("|", "\\|")
+        rows.append(
+            f"| [{repo['name']}]({repo['html_url']}) | {description} | "
+            f"{repo['language'] or '-'} | ⭐ {repo['stargazers_count']} | "
+            f"{repo['created_at'][:10]} |"
+        )
+
+    table = "\n".join([
+        "| Repo | Description | Language | Stars | Created |",
+        "|---|---|---|---|---|",
+        *rows,
+    ])
+    with open(path, encoding="utf-8") as file:
+        markdown = file.read()
+
+    marker = re.compile(r"<!--REPOS:START-->.*?<!--REPOS:END-->", re.S)
+    if not marker.search(markdown):
         raise SystemExit("REPOS markers not found in README.md")
-    md = pattern.sub(lambda _: f"<!--REPOS:START-->\n{table}\n<!--REPOS:END-->", md)
-    open(path, "w", encoding="utf-8").write(md)
+
+    markdown = marker.sub(
+        lambda _: f"<!--REPOS:START-->\n{table}\n<!--REPOS:END-->",
+        markdown,
+    )
+    with open(path, "w", encoding="utf-8") as file:
+        file.write(markdown)
+
 
 if __name__ == "__main__":
     os.makedirs("assets", exist_ok=True)
-    open("assets/header.svg", "w", encoding="utf-8").write(header_svg())
+    with open("assets/header.svg", "w", encoding="utf-8") as file:
+        file.write(header_svg())
     print("OK: assets/header.svg")
+
     try:
-        data = fetch()
-    except Exception as e:  # header is still generated if the API fails
-        print(f"FAILED to fetch GitHub data: {e}", file=sys.stderr)
+        profile_data = fetch()
+    except Exception as error:
+        print(f"FAILED to fetch GitHub data: {error}", file=sys.stderr)
         if not os.path.exists("assets/stats.svg"):
-            open("assets/stats.svg", "w", encoding="utf-8").write(stats_svg())
+            with open("assets/stats.svg", "w", encoding="utf-8") as file:
+                file.write(stats_svg())
         sys.exit(1)
-    open("assets/stats.svg", "w", encoding="utf-8").write(stats_svg(data))
-    update_readme(data["recent"])
+
+    with open("assets/stats.svg", "w", encoding="utf-8") as file:
+        file.write(stats_svg(profile_data))
+    update_readme(profile_data["recent"])
     print("OK: assets/stats.svg, README.md")
