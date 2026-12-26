@@ -12,7 +12,7 @@
   <linearGradient id="language-0" x1="0" x2="1"><stop offset="0" stop-color="#fcee0a"/><stop offset="1" stop-color="#b7a900"/></linearGradient><linearGradient id="language-1" x1="0" x2="1"><stop offset="0" stop-color="#00f0ff"/><stop offset="1" stop-color="#087f91"/></linearGradient><linearGradient id="language-2" x1="0" x2="1"><stop offset="0" stop-color="#ff2a6d"/><stop offset="1" stop-color="#9c1644"/></linearGradient>
 </defs>
 <style>
-.heading{font:800 21px 'Arial Black','Segoe UI',Arial,sans-serif;letter-spacing:1px}
+.heading{font:700 21px 'Ubuntu Mono','DejaVu Sans Mono','Liberation Mono',monospace;letter-spacing:1.5px}
 .number{font:900 36px 'Arial Black','Segoe UI',Arial,sans-serif}
 .label{font:600 12px 'Courier New',monospace;fill:#9eafc2;letter-spacing:1px}
 .language{font:600 14px 'Courier New',monospace;fill:#e4edf7}
@@ -27,7 +27,7 @@
 <rect x="1" y="1" width="798" height="380" rx="8" fill="#07090f" stroke="url(#frame)" stroke-width="2"/>
 <path d="M18 18H150M18 18V40M782 18H650M782 18V40" stroke="#00f0ff" fill="none" opacity=".8"/>
 <circle class="online" cx="42" cy="48" r="5" fill="#fcee0a"/>
-<text x="58" y="55" class="heading" fill="url(#heading)">0XMANDA // NETRUNNER METRICS</text>
+<text x="58" y="55" class="heading" fill="url(#heading)">0xmanda // NETRUNNER METRICS</text>
 <text x="760" y="53" text-anchor="end" class="label" fill="#ff2a6d">LIVE DATA / NC-2077</text>
 <path d="M30 66H770" stroke="#23384b"/>
 <g class="tile" style="animation-delay:0.0s"><rect x="30" y="78" width="235" height="96" rx="5" fill="#0b1220" stroke="#fcee0a" stroke-opacity=".65"/><path d="M30 78H100L112 84H265" fill="none" stroke="#fcee0a" stroke-width="3"/><text x="48" y="132" class="number" fill="#fcee0a">3</text><text x="48" y="156" class="label">PUBLIC REPOSITORIES</text></g><g class="tile" style="animation-delay:0.16s"><rect x="285" y="78" width="235" height="96" rx="5" fill="#0b1220" stroke="#00f0ff" stroke-opacity=".65"/><path d="M285 78H355L367 84H520" fill="none" stroke="#00f0ff" stroke-width="3"/><text x="303" y="132" class="number" fill="#00f0ff">4</text><text x="303" y="156" class="label">TOTAL STARS</text></g><g class="tile" style="animation-delay:0.32s"><rect x="540" y="78" width="235" height="96" rx="5" fill="#0b1220" stroke="#ff2a6d" stroke-opacity=".65"/><path d="M540 78H610L622 84H775" fill="none" stroke="#ff2a6d" stroke-width="3"/><text x="558" y="132" class="number" fill="#ff2a6d">1</text><text x="558" y="156" class="label">FOLLOWERS</text></g>
